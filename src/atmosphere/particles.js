@@ -10,8 +10,15 @@
     return mq.matches || document.documentElement.hasAttribute('data-calm');
   }
 
-  function chooseKind(season) {
-    return { winter: 'snow', autumn: 'leaves', spring: 'petals', summer: 'motes' }[season] || 'leaves';
+  // What drifts depends on the theme first, then the season.
+  function chooseKind(theme, season) {
+    switch (theme) {
+      case 'woodland': return season === 'winter' ? 'snow' : 'pollen';
+      case 'celestial': return 'stars';
+      case 'coastal': return 'glints';
+      case 'earth-clay': case 'vintage': return 'none';
+      default: return { winter: 'snow', autumn: 'leaves', spring: 'petals', summer: 'motes' }[season] || 'leaves';
+    }
   }
 
   function rand(a, b) { return a + Math.random() * (b - a); }
@@ -30,6 +37,14 @@
       case 'petals':
         p.r = rand(2.5, 4); p.vy = rand(12, 26); p.vx = rand(4, 16); p.a = rand(0.5, 0.8);
         p.c = ['255,214,226', '255,240,244', '250,200,214'][(Math.random() * 3) | 0]; break;
+      case 'pollen':
+        p.seed = Math.random() < 0.4; p.y = initial ? rand(0, h) : h + 10;
+        p.r = p.seed ? rand(1.6, 2.6) : rand(1, 2.2); p.vy = -rand(2, 8); p.vx = p.seed ? rand(6, 16) : rand(-3, 3);
+        p.a = rand(0.35, 0.7); p.c = p.seed ? '238,236,214' : '205,190,70'; break;
+      case 'stars':
+        p.y = rand(0, h * 0.75); p.r = rand(0.7, 1.9); p.c = '244,230,202'; break;
+      case 'glints':
+        p.y = rand(h * 0.15, h); p.r = rand(1, 2.4); p.vx = rand(2, 6); p.vy = 0; p.c = '255,250,225'; break;
       case 'fireflies':
         p.y = rand(h * 0.35, h * 0.95); p.r = rand(1.4, 2.6); p.vx = rand(-9, 9); p.vy = rand(-7, 7);
         p.c = '255,233,150'; break;
@@ -79,12 +94,19 @@
         if (p.y < h * 0.2) p.vy += 4 * dt; if (p.y > h + 10) p.vy -= 6 * dt;
         continue;
       }
+      if (kind === 'stars' || kind === 'glints') {
+        var tw = Math.pow(0.5 + 0.5 * Math.sin(p.ph * (kind === 'stars' ? 1.3 : 2.1) + i * 1.7), 2);
+        p.x += p.vx * dt; if (p.x > w + 10) p.x = -10;
+        ctx.fillStyle = 'rgba(' + p.c + ',' + (0.12 + 0.8 * tw) + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (0.7 + 0.5 * tw), 0, 6.283); ctx.fill();
+        continue;
+      }
       p.x += (p.vx + Math.sin(p.ph * 1.2) * 10) * dt;
       p.y += p.vy * dt;
       p.rot += p.vr * dt * 2;
       ctx.fillStyle = 'rgba(' + p.c + ',' + p.a + ')';
       ctx.beginPath();
-      if (kind === 'leaves' || kind === 'petals') {
+      if (kind === 'leaves' || kind === 'petals' || p.seed) {
         ctx.ellipse(p.x, p.y, p.r, p.r * 0.55, p.rot, 0, 6.283);
       } else {
         ctx.arc(p.x, p.y, p.r, 0, 6.283);
@@ -94,7 +116,7 @@
     }
   }
 
-  function start() { if (!raf && !calm() && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function start() { if (!raf && kind !== 'none' && !calm() && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; if (ctx) ctx.clearRect(0, 0, w, h); }
 
   FP.particles = {
@@ -109,11 +131,11 @@
       if (mq.addEventListener) mq.addEventListener('change', function () { calm() ? stop() : start(); });
       start();
     },
-    update: function (season) {
+    update: function (theme, season) {
       if (!ctx) return;
-      var k = chooseKind(season);
+      var k = chooseKind(theme, season);
       if (k !== kind) { kind = k; seed(); }
-      calm() ? stop() : start();
+      calm() || kind === 'none' ? stop() : start();
     }
   };
 })((window.FrontPorch = window.FrontPorch || {}));

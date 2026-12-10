@@ -63,7 +63,6 @@
       var img = new Image();
       img.alt = '';
       img.className = 'glyph glyph--img';
-      img.decoding = 'async';
       img.addEventListener('error', function () {
         if (img.parentNode) img.parentNode.replaceChild(fallback(), img);
       }, { once: true });
@@ -233,9 +232,8 @@
     if (app.image) {
       var img = new Image();
       img.alt = '';
-      img.decoding = 'async';
       img.addEventListener('error', function () { paint(); }, { once: true });
-      img.src = app.image;
+      img.src = FP.themes ? FP.themes.cardSrc(app) : app.image;
       wrap.appendChild(img);
     } else {
       paint();

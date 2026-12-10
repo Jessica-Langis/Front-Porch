@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-season="autumn">
+<html lang="en" data-season="autumn" data-theme="botanical">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -32,6 +32,9 @@
       <button id="favs-toggle" class="tool" type="button" aria-label="Show favorites only" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z"/></svg>
       </button>
+      <button id="open-themes" class="tool" type="button" aria-label="Choose a theme" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14 15 7-10a2 2 0 0 0-3-3L8 12z"/><path d="M8 12c-4 0-3 5-6 8 6 1 11-2 12-5"/></svg>
+      </button>
       <button id="open-settings" class="tool" type="button" aria-label="Settings" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.6"/><path d="M12 2.4v3M12 18.6v3M2.4 12h3M18.6 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>
       </button>
@@ -61,6 +64,7 @@
 
     <footer class="foot">
       <div class="divider" aria-hidden="true"><span id="divider-orn" class="divider__orn"></span></div>
+      <button id="planned-toggle" class="planned-toggle" type="button" aria-pressed="true">Planned apps: shown</button>
     </footer>
   </div>
 
@@ -72,47 +76,49 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
         </button>
       </header>
-      <p class="settings__lede">All optional. Saved only in this browser, and nothing here needs tending.</p>
-
-      <div class="field">
-        <div><label for="set-planned">Show planned apps</label><small>Want to build and fun ideas</small></div>
-        <input id="set-planned" type="checkbox">
-      </div>
-      <div class="field">
-        <div><label for="set-shelf">Show legacy apps</label><small>On hold and archived</small></div>
-        <input id="set-shelf" type="checkbox">
-      </div>
-      <div class="field">
-        <div><label for="set-openin">Open doors in</label><small>Per-app default unless you choose</small></div>
-        <select id="set-openin">
-          <option value="app">Each app&rsquo;s default</option>
-          <option value="same">This tab</option>
-          <option value="new">A new tab</option>
-        </select>
-      </div>
-      <div class="field">
-        <div><label for="set-season">Season</label><small>Foliage and drifting details</small></div>
-        <select id="set-season">
-          <option value="autumn">Autumn</option>
-          <option value="winter">Winter</option>
-          <option value="spring">Spring</option>
-          <option value="summer">Summer</option>
-          <option value="auto">Follow the calendar</option>
-        </select>
-      </div>
-      <div class="field">
-        <div><label for="set-ambient">Ambient motion</label><small>Drifting particles and animation</small></div>
-        <select id="set-ambient">
-          <option value="auto">Follow system setting</option>
-          <option value="calm">Keep it calm</option>
-        </select>
-      </div>
+      <p class="settings__lede">Saved only in this browser. Themes and motion live under the paintbrush.</p>
 
       <div class="settings__actions">
         <button id="set-arrange" type="button" class="btn">Arrange cards</button>
         <button id="set-reset" type="button" class="btn btn--quiet">Restore defaults</button>
       </div>
     </form>
+  </dialog>
+
+  <dialog id="themes" aria-labelledby="themes-title">
+    <div class="settings themes">
+      <header class="settings__head">
+        <h2 id="themes-title">Choose a Theme</h2>
+        <button id="themes-close" type="button" class="icon-btn" aria-label="Close themes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <p class="settings__lede">Change the look and feel of The Front Porch.</p>
+      <div class="theme-grid">
+        <button class="theme-option" type="button" data-theme-choice="botanical" aria-pressed="false"><img src="assets/art/theme-botanical.webp" alt="" width="157" height="73"><span>Botanical</span></button>
+        <button class="theme-option" type="button" data-theme-choice="woodland" aria-pressed="false"><img src="assets/art/theme-woodland.webp" alt="" width="157" height="73"><span>Woodland</span></button>
+        <button class="theme-option" type="button" data-theme-choice="celestial" aria-pressed="false"><img src="assets/art/theme-celestial.webp" alt="" width="157" height="73"><span>Celestial</span></button>
+        <button class="theme-option" type="button" data-theme-choice="earth-clay" aria-pressed="false"><img src="assets/art/theme-earth-clay.webp" alt="" width="157" height="73"><span>Earth &amp; Clay</span></button>
+        <button class="theme-option" type="button" data-theme-choice="coastal" aria-pressed="false"><img src="assets/art/theme-coastal.webp" alt="" width="157" height="73"><span>Coastal</span></button>
+        <button class="theme-option" type="button" data-theme-choice="vintage" aria-pressed="false"><img src="assets/art/theme-vintage.webp" alt="" width="157" height="73"><span>Vintage</span></button>
+      </div>
+      <div class="theme-controls">
+        <label class="theme-row" for="set-season"><span>Season</span>
+          <select id="set-season">
+            <option value="auto">Follow the seasons</option>
+            <option value="spring">Spring</option>
+            <option value="summer">Summer</option>
+            <option value="autumn">Autumn</option>
+            <option value="winter">Winter</option>
+          </select></label>
+        <label class="theme-row" for="set-ambient"><span>Atmosphere</span>
+          <select id="set-ambient">
+            <option value="auto">Gentle motion</option>
+            <option value="calm">Keep it calm</option>
+          </select></label>
+      </div>
+      <div class="settings__actions"><button id="themes-done" type="button" class="btn">Done</button></div>
+    </div>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -127,8 +133,10 @@
   <script src="src/core/arrange.js"></script>
   <script src="src/ui/art.js"></script>
   <script src="src/ui/foliage.js"></script>
+  <script src="src/ui/themeart.js"></script>
   <script src="src/ui/render.js"></script>
   <script src="src/ui/settings.js"></script>
+  <script src="src/ui/themes.js"></script>
   <script src="src/atmosphere/particles.js"></script>
   <script src="src/atmosphere/atmosphere.js"></script>
   <script src="src/main.js"></script>

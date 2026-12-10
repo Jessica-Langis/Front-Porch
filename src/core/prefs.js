@@ -11,12 +11,14 @@
     showShelf: true,      // tabs: "On hold" + "Archived"
     tab: 'active',        // last-viewed lifecycle tab
     openIn: 'app',        // 'app' (per-app default) | 'same' | 'new'
+    theme: 'botanical',   // see CHOICES.theme
     season: 'autumn',     // 'autumn' | 'winter' | 'spring' | 'summer' | 'auto'
     ambient: 'auto'       // 'auto' (follows system motion setting) | 'calm'
   };
 
   var CHOICES = {
     openIn: ['app', 'same', 'new'],
+    theme: ['botanical', 'woodland', 'celestial', 'earth-clay', 'coastal', 'vintage'],
     season: ['autumn', 'winter', 'spring', 'summer', 'auto'],
     ambient: ['auto', 'calm']
   };

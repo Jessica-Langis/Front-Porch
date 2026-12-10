@@ -16,9 +16,16 @@
     var prefs = FP.prefs.get();
     var season = prefs.season === 'auto' ? seasonForMonth(new Date().getMonth()) : prefs.season;
     html.dataset.season = season;
+    html.dataset.theme = prefs.theme;
+    var logo = document.querySelector('.brand__logo');
+    if (logo && FP.themes) {
+      var want = FP.themes.logoSrc();
+      if (logo.getAttribute('src') !== want) logo.setAttribute('src', want);
+    }
     if (prefs.ambient === 'calm') html.setAttribute('data-calm', ''); else html.removeAttribute('data-calm');
-    if (FP.foliage) FP.foliage.render(season);
-    if (FP.particles) FP.particles.update(season);
+    if (prefs.theme === 'botanical') { if (FP.foliage) FP.foliage.render(season); }
+    else if (FP.themeart) FP.themeart.render(prefs.theme);
+    if (FP.particles) FP.particles.update(prefs.theme, season);
   }
 
   FP.atmosphere = { names: NAMES, apply: apply, init: apply };

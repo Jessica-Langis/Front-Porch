@@ -24,6 +24,10 @@
   --paper-soft: #5b563a;
   --paper: #fbf3e0;
   --pill: rgb(252 246 232 / .8);
+  --surface: #fbf3e0;      /* tool buttons, chips */
+  --on-green: #fbf0d4;     /* text on --green */
+  --field: #fffaf0;
+  --panel-a: #fff1d4; --panel-b: #f6deb2;   /* card text panel */
   --pill-line: #d3bd90;
 
   /* Fine paper grain (SVG noise, no network) */
@@ -82,14 +86,14 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
 .tools { position: fixed; top: clamp(12px, 2.4vw, 26px); right: clamp(14px, 3vw, 40px); z-index: 5; display: flex; align-items: center; gap: 8px; }
 .tool {
   width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer;
-  border: 0; border-radius: 50%; background: rgb(251 243 224 / .82); color: var(--ink);
+  border: 0; border-radius: 50%; background: color-mix(in srgb, var(--surface) 84%, transparent); color: var(--ink);
   box-shadow: 0 2px 8px rgb(90 52 14 / .22); backdrop-filter: blur(4px);
   transition: transform .25s var(--ease), background .25s;
 }
-.tool:hover { transform: scale(1.1); background: #fffaf0; }
+.tool:hover { transform: scale(1.1); background: var(--surface); }
 .tool:disabled { opacity: .35; cursor: default; transform: none; }
 .tool svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.tool[aria-pressed="true"] { background: var(--green); color: #f7e7b4; }
+.tool[aria-pressed="true"] { background: var(--green); color: var(--on-green); }
 .tool[aria-pressed="true"] svg { fill: currentColor; }
 
 .search input {
@@ -145,7 +149,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
 .scene { width: 100%; height: 100%; }
 .card__chip {
   position: absolute; top: 3.6cqw; left: 3.6cqw; padding: 1.8cqw 3.2cqw; border-radius: 999px;
-  background: rgb(251 243 224 / .92); color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 92%, transparent); color: var(--ink);
   font: 700 clamp(.5rem, 2.5cqw, .64rem)/1 var(--sans); letter-spacing: .12em; text-transform: uppercase;
   box-shadow: 0 2px 6px rgb(60 30 5 / .25);
 }
@@ -154,7 +158,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   position: relative; flex: 1; display: flex; flex-direction: column; align-items: center;
   margin-top: -13cqw; padding: 6cqw 6.5cqw 7.5cqw;
   border-radius: 50% 50% 0 0 / 15cqw 15cqw 0 0;
-  background: linear-gradient(135deg, #fff1d4, #f6deb2);
+  background: linear-gradient(135deg, var(--panel-a), var(--panel-b));
   box-shadow: 0 -6px 14px -6px rgb(90 52 14 / .25);
 }
 .card__icon { height: clamp(24px, 12cqw, 42px); display: grid; place-items: center; color: var(--ink); }
@@ -169,7 +173,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
 }
 .card__go {
   margin-top: auto; width: clamp(32px, 14cqw, 48px); height: clamp(32px, 14cqw, 48px); border-radius: 50%; display: grid; place-items: center;
-  background: var(--green); color: #fbf0d4; box-shadow: 0 5px 12px -3px rgb(40 50 20 / .55);
+  background: var(--green); color: var(--on-green); box-shadow: 0 5px 12px -3px rgb(40 50 20 / .55);
   transition: transform .4s var(--ease), background .3s;
 }
 .card__go .glyph { width: 50%; height: 50%; stroke-width: 2; }
@@ -220,7 +224,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   background: var(--paper); color: var(--ink); font: 700 1.1rem/1 var(--sans); box-shadow: 0 4px 10px rgb(90 52 14 / .25);
 }
 .card__move:disabled { opacity: .4; cursor: not-allowed; }
-.card__move:not(:disabled):hover { background: var(--green); color: #fbf0d4; }
+.card__move:not(:disabled):hover { background: var(--green); color: var(--on-green); }
 body.is-arranging .cards { padding-bottom: 28px; }
 @keyframes sway { 0%, 100% { transform: rotate(-.6deg); } 50% { transform: rotate(.6deg); } }
 
@@ -261,7 +265,7 @@ html.js:not(.is-ready) .page { opacity: 0; }
 
 .btn {
   font: 500 .9rem/1 var(--sans); cursor: pointer; min-height: 40px; padding: 0 20px; border-radius: 999px;
-  border: 1px solid var(--green); color: #fbf0d4; background: var(--green);
+  border: 1px solid var(--green); color: var(--on-green); background: var(--green);
   transition: transform .25s var(--ease), background .25s;
 }
 .btn:hover { transform: translateY(-1px); }
@@ -290,7 +294,7 @@ dialog[open] { animation: rise .4s var(--ease); }
 .field input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--green); flex: none; cursor: pointer; }
 .field select {
   font: inherit; font-size: .9rem; padding: 9px 10px; border-radius: 10px; max-width: 190px;
-  border: 1px solid color-mix(in srgb, var(--paper-ink) 35%, transparent); background: #fffaf0; color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--paper-ink) 35%, transparent); background: var(--field); color: var(--ink);
 }
 .settings__actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--paper-ink) 16%, transparent); }
 
@@ -298,7 +302,7 @@ dialog[open] { animation: rise .4s var(--ease); }
   position: fixed; left: 50%; bottom: 22px; z-index: 60; max-width: min(520px, calc(100vw - 32px));
   transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
   padding: 12px 18px; border-radius: 14px; font-size: .92rem;
-  background: var(--green); color: #fbf0d4; box-shadow: 0 14px 40px -10px rgb(30 20 5 / .55);
+  background: var(--green); color: var(--on-green); box-shadow: 0 14px 40px -10px rgb(30 20 5 / .55);
   transition: opacity .3s, transform .4s var(--ease);
 }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
@@ -326,14 +330,14 @@ html[data-calm] #ambient { display: none; }
 
 /* Autumn uses the painted parchment-and-leaves backdrop; other seasons use
    the plain paper with the procedural foliage layer. */
-html[data-season="autumn"] body {
-  background: #f9e7c6 url("../assets/art/paper.webp") center top / cover fixed no-repeat;
+html[data-theme="botanical"][data-season="autumn"] body {
+  background: #f9e7c6 url("../assets/art/botanical/backdrop.webp") center top / cover fixed no-repeat;
 }
-html[data-season="autumn"] body::before,
-html[data-season="autumn"] body::after,
-html[data-season="autumn"] .foliage { display: none; }
+html[data-theme="botanical"][data-season="autumn"] body::before,
+html[data-theme="botanical"][data-season="autumn"] body::after,
+html[data-theme="botanical"][data-season="autumn"] .foliage { display: none; }
 @media (max-width: 900px) {
-  html[data-season="autumn"] body { background-size: auto 100%; }
+  html[data-theme="botanical"][data-season="autumn"] body { background-size: auto 100%; }
 }
 
 /* Phones: keep a single row, swipeable, with the next card peeking in */
@@ -353,4 +357,94 @@ html[data-season="autumn"] .foliage { display: none; }
   .brand__logo { width: clamp(110px, 14vw, 180px); }
   .brand__title { font-size: clamp(2.2rem, 4.6vw + 1vh, 4.2rem); }
   .brand__tag { margin-top: 8px; }
+}
+
+/* ---------- 10. Themes ---------------------------------------------------------
+   Botanical (default) keeps the painted parchment above. Other themes retint
+   backdrop, surfaces, borders and accents; the app artwork never changes. */
+html:not([data-theme="botanical"]) body {
+  background: var(--scene);
+  background-attachment: fixed;
+}
+html:not([data-theme="botanical"]) body::before { display: block; opacity: .4; }
+html:not([data-theme="botanical"]) body::after { display: block; }
+html[data-theme="woodland"]  { --panel-a:#f2f6e6; --panel-b:#d9e4c6; --ink:#263c29; --ink-soft:#33493a; --green:#3a5a34; --rust:#697d49; --parch:#eaf0dc; --line:#839573; --surface:#eaf0dc; --paper:#e9efde; --pill:rgb(234 240 220 / .85); --pill-line:#9bad8a; --paper-soft:#465b43; --scene:linear-gradient(160deg,#b6c7aa,#e8edda 50%,#c6d5b7); background:#c6d5b7; }
+html[data-theme="celestial"] { --panel-a:#2b3d5e; --panel-b:#1d2b48; --ink:#f4e6ca; --ink-soft:#d8dce6; --green:#d9b474; --on-green:#17233c; --rust:#d9b474; --parch:#24334e; --line:#65718a; --surface:#24334e; --field:#18253f; --paper:#202e47; --pill:rgb(36 51 78 / .85); --pill-line:#65718a; --paper-soft:#d0d6e0; --focus:#9cc2ff; --scene:radial-gradient(ellipse at 75% 10%,#354970,#131e36 65%); background:#131e36; color-scheme:dark; }
+html[data-theme="earth-clay"]{ --panel-a:#fbe8d6; --panel-b:#eec4a6; --ink:#532f22; --ink-soft:#5d3d2e; --green:#7a3b26; --rust:#a34e32; --parch:#f7dfc9; --line:#b47f62; --surface:#f7dfc9; --paper:#f5dcc6; --pill:rgb(247 223 201 / .85); --pill-line:#c99a7e; --paper-soft:#704b38; --scene:linear-gradient(155deg,#d08b65,#f4d7bd 45%,#c98562); background:#d9a07c; }
+html[data-theme="coastal"]   { --panel-a:#faf8ee; --panel-b:#d6e8e1; --ink:#214852; --ink-soft:#35575f; --green:#2c6a73; --rust:#387f87; --parch:#f4f4e8; --line:#82a7a5; --surface:#f4f4e8; --paper:#edf4ed; --pill:rgb(244 244 232 / .85); --pill-line:#9fbfbc; --paper-soft:#45656c; --scene:linear-gradient(155deg,#b8dce2,#f0eee0 45%,#b2d5d7); background:#cfe3de; }
+html[data-theme="vintage"]   { --panel-a:#f8eed6; --panel-b:#e6d0a6; --ink:#493b28; --ink-soft:#5a4a33; --green:#5c4630; --rust:#946039; --parch:#f3e7cd; --line:#a58a61; --surface:#f3e7cd; --paper:#f5e8d0; --pill:rgb(243 231 205 / .85); --pill-line:#b9a077; --paper-soft:#67563c; --scene:linear-gradient(155deg,#cfb48b,#f4e7cc 45%,#d9be95); background:#dcc59c; }
+/* Logo: the same sun-and-mountains, toned to sit in each theme */
+
+
+
+html[data-theme="coastal"] .brand__logo { filter: hue-rotate(150deg) saturate(.7) brightness(1.05); }
+html[data-theme="vintage"] .brand__logo { filter: sepia(.9) contrast(.95); }
+.planned-toggle {
+  display: block; margin: 10px auto 0; padding: 4px 12px; border: 0; border-radius: 999px; background: transparent;
+  font: 500 .74rem/1.4 var(--sans); letter-spacing: .06em; color: var(--ink-soft); opacity: .6; cursor: pointer;
+  transition: opacity .25s;
+}
+.planned-toggle:hover, .planned-toggle:focus-visible { opacity: 1; }
+html[data-theme="celestial"] .card__link { box-shadow: 0 20px 38px -18px rgb(0 0 0 / .7), 0 3px 8px rgb(0 0 0 / .3); }
+
+/* Theme picker */
+.themes { padding-bottom: 20px; }
+.theme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
+.theme-option {
+  position: relative; padding: 0; margin: 0; cursor: pointer; font: inherit; color: var(--ink); text-align: center;
+  border: 1px solid var(--pill-line); border-radius: 14px; background: var(--surface); min-width: 0;
+  box-shadow: 0 3px 7px rgb(60 40 10 / .18); transition: transform .25s var(--ease);
+}
+.theme-option:hover { transform: translateY(-2px); }
+.theme-option img { display: block; width: 100%; height: auto; aspect-ratio: 1.8; object-fit: cover; border-radius: 13px 13px 0 0; }
+.theme-option span { display: block; padding: 8px 2px 9px; font: 600 .9rem/1.1 var(--sans); }
+.theme-option[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.theme-option[aria-pressed="true"]::after {
+  content: "\2713"; position: absolute; right: -6px; top: -7px; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--green); color: var(--on-green); font: 700 .85rem/1 var(--sans);
+}
+.theme-controls { margin-top: 16px; border-top: 1px solid color-mix(in srgb, var(--paper-ink) 16%, transparent); padding-top: 12px; display: grid; gap: 10px; }
+.theme-row { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: center; font-weight: 600; color: var(--ink); }
+.theme-row select { width: 100%; min-width: 0; font: inherit; font-size: .9rem; padding: 9px 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--paper-ink) 35%, transparent); background: var(--field); color: var(--ink); }
+#themes { width: min(540px, calc(100vw - 28px)); }
+@media (max-width: 460px) { .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .theme-row { grid-template-columns: 90px 1fr; } }
+
+/* ---------- 11. Painted themes -------------------------------------------------
+   Woodland, Celestial and Earth & Clay (and Botanical's autumn) ship their own
+   backdrop, oval logo and four card paintings; artwork and styling switch
+   together with data-theme. Coastal and Vintage keep their earlier look. */
+html[data-theme="woodland"] body,
+html[data-theme="celestial"] body,
+html[data-theme="earth-clay"] body { background: var(--scene-art) center top / cover fixed no-repeat; }
+html[data-theme="woodland"] body::before, html[data-theme="woodland"] body::after,
+html[data-theme="celestial"] body::before, html[data-theme="celestial"] body::after,
+html[data-theme="earth-clay"] body::before, html[data-theme="earth-clay"] body::after { display: none; }
+html[data-theme="woodland"]   { --scene-art: #c6d5b7 url("../assets/art/woodland/backdrop.webp"); }
+html[data-theme="celestial"]  { --scene-art: #131e36 url("../assets/art/celestial/backdrop.webp"); }
+html[data-theme="earth-clay"] { --scene-art: #e8a77c url("../assets/art/earth-clay/backdrop.webp"); }
+
+/* Oval logo painting above the title (all four painted themes) */
+html[data-theme="botanical"] .brand__logo,
+html[data-theme="woodland"] .brand__logo,
+html[data-theme="celestial"] .brand__logo,
+html[data-theme="earth-clay"] .brand__logo {
+  width: clamp(190px, 24vw, 330px); mix-blend-mode: normal; filter: none; -webkit-mask-image: none; mask-image: none;
+  margin-bottom: 4px; filter: drop-shadow(0 6px 10px rgb(40 30 10 / .25));
+}
+
+/* Names-only cards, no tagline, no corner art (those mocks omit them) */
+html[data-theme="woodland"] .brand__tag, html[data-theme="celestial"] .brand__tag, html[data-theme="earth-clay"] .brand__tag,
+html[data-theme="woodland"] .card__icon, html[data-theme="celestial"] .card__icon, html[data-theme="earth-clay"] .card__icon,
+html[data-theme="woodland"] .card__tag, html[data-theme="celestial"] .card__tag, html[data-theme="earth-clay"] .card__tag,
+html[data-theme="woodland"] .foliage, html[data-theme="celestial"] .foliage, html[data-theme="earth-clay"] .foliage { display: none; }
+html[data-theme="woodland"] .card__body, html[data-theme="celestial"] .card__body, html[data-theme="earth-clay"] .card__body { justify-content: space-between; padding-top: 8cqw; }
+html[data-theme="woodland"] .card__rule, html[data-theme="celestial"] .card__rule, html[data-theme="earth-clay"] .card__rule { margin-bottom: 7cqw; }
+html[data-theme="woodland"] .card__name, html[data-theme="celestial"] .card__name, html[data-theme="earth-clay"] .card__name { font-style: italic; font-size: clamp(1.15rem, 9cqw, 2.1rem); }
+
+/* Per-theme title colour/shadow so it reads on its own backdrop */
+html[data-theme="woodland"] .brand__title { text-shadow: 0 1px 0 rgb(240 245 225 / .6), 0 2px 14px rgb(235 242 220 / .7); }
+html[data-theme="celestial"] .brand__title { text-shadow: 0 2px 16px rgb(10 12 40 / .8); }
+html[data-theme="earth-clay"] .brand__title { text-shadow: 0 1px 0 rgb(255 235 215 / .6), 0 2px 14px rgb(255 225 195 / .7); }
+@media (max-width: 760px) {
+  html[data-theme="woodland"] body, html[data-theme="celestial"] body, html[data-theme="earth-clay"] body { background-attachment: scroll; }
 }

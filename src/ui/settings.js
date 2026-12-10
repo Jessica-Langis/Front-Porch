@@ -4,11 +4,9 @@
 
   function sync() {
     var p = FP.prefs.get();
-    $('set-planned').checked = p.showPlanned;
-    $('set-shelf').checked = p.showShelf;
-    $('set-openin').value = p.openIn;
-    $('set-season').value = p.season;
-    $('set-ambient').value = p.ambient;
+    var t = $('planned-toggle');
+    t.setAttribute('aria-pressed', String(p.showPlanned));
+    t.textContent = 'Planned apps: ' + (p.showPlanned ? 'shown' : 'hidden');
   }
 
   function init() {
@@ -28,11 +26,7 @@
     // Click on the backdrop closes.
     dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
 
-    $('set-planned').addEventListener('change', function (e) { FP.prefs.set({ showPlanned: e.target.checked }); });
-    $('set-shelf').addEventListener('change', function (e) { FP.prefs.set({ showShelf: e.target.checked }); });
-    $('set-openin').addEventListener('change', function (e) { FP.prefs.set({ openIn: e.target.value }); });
-    $('set-season').addEventListener('change', function (e) { FP.prefs.set({ season: e.target.value }); });
-    $('set-ambient').addEventListener('change', function (e) { FP.prefs.set({ ambient: e.target.value }); });
+    $('planned-toggle').addEventListener('click', function () { FP.prefs.set({ showPlanned: !FP.prefs.get().showPlanned }); });
 
     $('set-arrange').addEventListener('click', function () { close(); FP.ui.setArranging(true); });
     $('arrange-done').addEventListener('click', function () { FP.ui.setArranging(false); });

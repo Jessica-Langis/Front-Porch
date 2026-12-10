@@ -9,6 +9,7 @@
 
     FP.ui.init(apps);
     FP.settings.init();
+    FP.themes.init();
     FP.particles.init();
     FP.atmosphere.init();
 
