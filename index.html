@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-season="autumn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3e4c2">
+  <meta name="description" content="The Front Porch: a welcoming doorstep to everything I make.">
+  <title>The Front Porch</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/porch.css">
+  <script>
+    // Hide-until-ready only when JS runs; always reveal after a short fallback.
+    (function (d) { d.classList.add('js', 'intro'); setTimeout(function () { d.classList.add('is-ready'); }, 1500); })(document.documentElement);
+  </script>
+</head>
+<body>
+  <!-- Environment (decorative) -->
+  <div id="foliage" class="foliage" aria-hidden="true"></div>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+
+  <a class="skip" href="#doors">Skip to the doors</a>
+
+  <div class="page">
+    <div class="tools">
+      <div id="search-box" class="search" hidden>
+        <label class="sr-only" for="search">Search your apps</label>
+        <input id="search" type="search" placeholder="Search…" autocomplete="off" spellcheck="false">
+      </div>
+      <button id="search-toggle" class="tool" type="button" aria-label="Search" aria-expanded="false" aria-controls="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      </button>
+      <button id="favs-toggle" class="tool" type="button" aria-label="Show favorites only" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z"/></svg>
+      </button>
+      <button id="open-settings" class="tool" type="button" aria-label="Settings" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.6"/><path d="M12 2.4v3M12 18.6v3M2.4 12h3M18.6 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>
+      </button>
+    </div>
+
+    <header class="brand">
+      <img class="brand__logo" src="assets/art/logo.webp" alt="" width="336" height="121">
+      <h1 class="brand__title">The Front Porch</h1>
+      <p class="brand__tag"><span id="site-tagline">Life &amp; Everything In Between</span></p>
+    </header>
+
+    <main id="main">
+      <p id="view-note" class="view-note" aria-live="polite" hidden></p>
+
+      <div id="arrange-bar" class="arrange-bar" hidden>
+        <p>Arranging: drag a card, or use the arrows beneath it.</p>
+        <div>
+          <button id="arrange-reset" type="button" class="btn btn--quiet">Reset order</button>
+          <button id="arrange-done" type="button" class="btn">Done</button>
+        </div>
+      </div>
+
+      <div id="doors">
+        <noscript><p class="empty">The porch needs JavaScript to hang its doors. Your apps still work on their own.</p></noscript>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="divider" aria-hidden="true"><span id="divider-orn" class="divider__orn"></span></div>
+    </footer>
+  </div>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog" class="settings" onsubmit="return false">
+      <header class="settings__head">
+        <h2 id="settings-title">Make it yours</h2>
+        <button id="settings-close" type="button" class="icon-btn" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <p class="settings__lede">All optional. Saved only in this browser, and nothing here needs tending.</p>
+
+      <div class="field">
+        <div><label for="set-planned">Show planned apps</label><small>Want to build and fun ideas</small></div>
+        <input id="set-planned" type="checkbox">
+      </div>
+      <div class="field">
+        <div><label for="set-shelf">Show legacy apps</label><small>On hold and archived</small></div>
+        <input id="set-shelf" type="checkbox">
+      </div>
+      <div class="field">
+        <div><label for="set-openin">Open doors in</label><small>Per-app default unless you choose</small></div>
+        <select id="set-openin">
+          <option value="app">Each app&rsquo;s default</option>
+          <option value="same">This tab</option>
+          <option value="new">A new tab</option>
+        </select>
+      </div>
+      <div class="field">
+        <div><label for="set-season">Season</label><small>Foliage and drifting details</small></div>
+        <select id="set-season">
+          <option value="autumn">Autumn</option>
+          <option value="winter">Winter</option>
+          <option value="spring">Spring</option>
+          <option value="summer">Summer</option>
+          <option value="auto">Follow the calendar</option>
+        </select>
+      </div>
+      <div class="field">
+        <div><label for="set-ambient">Ambient motion</label><small>Drifting particles and animation</small></div>
+        <select id="set-ambient">
+          <option value="auto">Follow system setting</option>
+          <option value="calm">Keep it calm</option>
+        </select>
+      </div>
+
+      <div class="settings__actions">
+        <button id="set-arrange" type="button" class="btn">Arrange cards</button>
+        <button id="set-reset" type="button" class="btn btn--quiet">Restore defaults</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Classic scripts (not ES modules) so the page also works from file://.
+       Order matters: config -> core -> ui -> atmosphere -> main. -->
+  <script src="src/config/apps.js"></script>
+  <script src="src/config/lifecycle.js"></script>
+  <script src="src/config/site.js"></script>
+  <script src="src/core/registry.js"></script>
+  <script src="src/core/prefs.js"></script>
+  <script src="src/core/arrange.js"></script>
+  <script src="src/ui/art.js"></script>
+  <script src="src/ui/foliage.js"></script>
+  <script src="src/ui/render.js"></script>
+  <script src="src/ui/settings.js"></script>
+  <script src="src/atmosphere/particles.js"></script>
+  <script src="src/atmosphere/atmosphere.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
