@@ -2,7 +2,7 @@
    preference store as everything else; atmosphere.js applies them. */
 (function (FP) {
   // Themes that ship their own full set of paintings (backdrop, logo, four cards).
-  var ART = ['botanical', 'woodland', 'celestial', 'earth-clay'];
+  var ART = ['botanical', 'woodland', 'celestial', 'earth-clay', 'coastal', 'vintage'];
   function hasArt(theme) { return ART.indexOf(theme) !== -1; }
   function slug(path) { return String(path || '').split('/').pop().replace(/\.\w+$/, ''); }
   // Card painting for the current theme; falls back to the app's own image.

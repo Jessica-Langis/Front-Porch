@@ -360,8 +360,7 @@ html[data-theme="botanical"][data-season="autumn"] .foliage { display: none; }
 }
 
 /* ---------- 10. Themes ---------------------------------------------------------
-   Botanical (default) keeps the painted parchment above. Other themes retint
-   backdrop, surfaces, borders and accents; the app artwork never changes. */
+   Each theme sets its own surfaces, accents, and fallback background. */
 html:not([data-theme="botanical"]) body {
   background: var(--scene);
   background-attachment: fixed;
@@ -373,12 +372,6 @@ html[data-theme="celestial"] { --panel-a:#2b3d5e; --panel-b:#1d2b48; --ink:#f4e6
 html[data-theme="earth-clay"]{ --panel-a:#fbe8d6; --panel-b:#eec4a6; --ink:#532f22; --ink-soft:#5d3d2e; --green:#7a3b26; --rust:#a34e32; --parch:#f7dfc9; --line:#b47f62; --surface:#f7dfc9; --paper:#f5dcc6; --pill:rgb(247 223 201 / .85); --pill-line:#c99a7e; --paper-soft:#704b38; --scene:linear-gradient(155deg,#d08b65,#f4d7bd 45%,#c98562); background:#d9a07c; }
 html[data-theme="coastal"]   { --panel-a:#faf8ee; --panel-b:#d6e8e1; --ink:#214852; --ink-soft:#35575f; --green:#2c6a73; --rust:#387f87; --parch:#f4f4e8; --line:#82a7a5; --surface:#f4f4e8; --paper:#edf4ed; --pill:rgb(244 244 232 / .85); --pill-line:#9fbfbc; --paper-soft:#45656c; --scene:linear-gradient(155deg,#b8dce2,#f0eee0 45%,#b2d5d7); background:#cfe3de; }
 html[data-theme="vintage"]   { --panel-a:#f8eed6; --panel-b:#e6d0a6; --ink:#493b28; --ink-soft:#5a4a33; --green:#5c4630; --rust:#946039; --parch:#f3e7cd; --line:#a58a61; --surface:#f3e7cd; --paper:#f5e8d0; --pill:rgb(243 231 205 / .85); --pill-line:#b9a077; --paper-soft:#67563c; --scene:linear-gradient(155deg,#cfb48b,#f4e7cc 45%,#d9be95); background:#dcc59c; }
-/* Logo: the same sun-and-mountains, toned to sit in each theme */
-
-
-
-html[data-theme="coastal"] .brand__logo { filter: hue-rotate(150deg) saturate(.7) brightness(1.05); }
-html[data-theme="vintage"] .brand__logo { filter: sepia(.9) contrast(.95); }
 .planned-toggle {
   display: block; margin: 10px auto 0; padding: 4px 12px; border: 0; border-radius: 999px; background: transparent;
   font: 500 .74rem/1.4 var(--sans); letter-spacing: .06em; color: var(--ink-soft); opacity: .6; cursor: pointer;
@@ -410,41 +403,58 @@ html[data-theme="celestial"] .card__link { box-shadow: 0 20px 38px -18px rgb(0 0
 @media (max-width: 460px) { .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .theme-row { grid-template-columns: 90px 1fr; } }
 
 /* ---------- 11. Painted themes -------------------------------------------------
-   Woodland, Celestial and Earth & Clay (and Botanical's autumn) ship their own
-   backdrop, oval logo and four card paintings; artwork and styling switch
-   together with data-theme. Coastal and Vintage keep their earlier look. */
-html[data-theme="woodland"] body,
-html[data-theme="celestial"] body,
-html[data-theme="earth-clay"] body { background: var(--scene-art) center top / cover fixed no-repeat; }
-html[data-theme="woodland"] body::before, html[data-theme="woodland"] body::after,
-html[data-theme="celestial"] body::before, html[data-theme="celestial"] body::after,
-html[data-theme="earth-clay"] body::before, html[data-theme="earth-clay"] body::after { display: none; }
+   Botanical uses its painted backdrop in autumn. The other themes use
+   their painted scenes in every season. */
+html:is([data-theme="woodland"], [data-theme="celestial"], [data-theme="earth-clay"], [data-theme="coastal"], [data-theme="vintage"]) body {
+  background: var(--scene-art) var(--scene-position, center top) / cover no-repeat;
+}
 html[data-theme="woodland"]   { --scene-art: #c6d5b7 url("../assets/art/woodland/backdrop.webp"); }
 html[data-theme="celestial"]  { --scene-art: #131e36 url("../assets/art/celestial/backdrop.webp"); }
 html[data-theme="earth-clay"] { --scene-art: #e8a77c url("../assets/art/earth-clay/backdrop.webp"); }
+html[data-theme="coastal"] {
+  --scene-art: #f7efde url("../assets/art/coastal/backdrop.webp");
+  --scene-position: center bottom;
+  --panel-a: #fff5e1;
+  --panel-b: #f5e8d0;
+  --green: #245658;
+}
+html[data-theme="vintage"] { --scene-art: #f6e5c2 url("../assets/art/vintage/backdrop.webp"); }
 
-/* Oval logo painting above the title (all four painted themes) */
-html[data-theme="botanical"] .brand__logo,
-html[data-theme="woodland"] .brand__logo,
-html[data-theme="celestial"] .brand__logo,
-html[data-theme="earth-clay"] .brand__logo {
-  width: clamp(190px, 24vw, 330px); mix-blend-mode: normal; filter: none; -webkit-mask-image: none; mask-image: none;
-  margin-bottom: 4px; filter: drop-shadow(0 6px 10px rgb(40 30 10 / .25));
+html[data-theme] .brand__logo {
+  width: clamp(165px, 21vw, 300px);
+  margin-bottom: 4px;
+  mix-blend-mode: normal;
+  mask-image: none;
+  filter: drop-shadow(0 6px 10px rgb(40 30 10 / .25));
 }
 
-/* Names-only cards, no tagline, no corner art (those mocks omit them) */
-html[data-theme="woodland"] .brand__tag, html[data-theme="celestial"] .brand__tag, html[data-theme="earth-clay"] .brand__tag,
-html[data-theme="woodland"] .card__icon, html[data-theme="celestial"] .card__icon, html[data-theme="earth-clay"] .card__icon,
-html[data-theme="woodland"] .card__tag, html[data-theme="celestial"] .card__tag, html[data-theme="earth-clay"] .card__tag,
-html[data-theme="woodland"] .foliage, html[data-theme="celestial"] .foliage, html[data-theme="earth-clay"] .foliage { display: none; }
-html[data-theme="woodland"] .card__body, html[data-theme="celestial"] .card__body, html[data-theme="earth-clay"] .card__body { justify-content: space-between; padding-top: 8cqw; }
-html[data-theme="woodland"] .card__rule, html[data-theme="celestial"] .card__rule, html[data-theme="earth-clay"] .card__rule { margin-bottom: 7cqw; }
-html[data-theme="woodland"] .card__name, html[data-theme="celestial"] .card__name, html[data-theme="earth-clay"] .card__name { font-style: italic; font-size: clamp(1.15rem, 9cqw, 2.1rem); }
+html:not([data-theme="botanical"]) body::before,
+html:not([data-theme="botanical"]) body::after,
+html:not([data-theme="botanical"]) :is(.brand__tag, .card__icon, .card__tag, .foliage) { display: none; }
+html:not([data-theme="botanical"]) .card__body { justify-content: space-between; padding-top: 8cqw; }
+html:not([data-theme="botanical"]) .card__rule { margin-bottom: 7cqw; }
+html:not([data-theme="botanical"]) .card__name { font-style: italic; font-size: clamp(1.15rem, 9cqw, 2.1rem); }
 
-/* Per-theme title colour/shadow so it reads on its own backdrop */
 html[data-theme="woodland"] .brand__title { text-shadow: 0 1px 0 rgb(240 245 225 / .6), 0 2px 14px rgb(235 242 220 / .7); }
 html[data-theme="celestial"] .brand__title { text-shadow: 0 2px 16px rgb(10 12 40 / .8); }
 html[data-theme="earth-clay"] .brand__title { text-shadow: 0 1px 0 rgb(255 235 215 / .6), 0 2px 14px rgb(255 225 195 / .7); }
-@media (max-width: 760px) {
-  html[data-theme="woodland"] body, html[data-theme="celestial"] body, html[data-theme="earth-clay"] body { background-attachment: scroll; }
+
+@media (max-width: 639px) {
+  html[data-theme="coastal"] body {
+    background: #f7efde url("../assets/art/coastal/backdrop.webp") center bottom / auto clamp(375px, 78svh, 680px) no-repeat;
+  }
+  html[data-theme="coastal"] .page { padding-bottom: clamp(56px, 15vw, 96px); }
+  html[data-theme="coastal"] .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  html[data-theme="coastal"] .card__media { aspect-ratio: 4 / 3; }
+}
+
+@media (max-width: 900px) {
+  html[data-theme="botanical"][data-season="autumn"] body { background-attachment: scroll; }
 }
