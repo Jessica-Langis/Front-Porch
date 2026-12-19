@@ -70,12 +70,27 @@
       launch: 'same'
     },
     {
+      id: 'prosper',
+      name: 'Prosper',
+      tagline: '',
+      description: 'Open Prosper',
+      url: 'https://jessica-langis.github.io/prosper/',
+      icon: { glyph: 'leaf' },
+      motif: 'lookout',
+      accent: '#42755b',
+      order: 25,
+      status: 'active',
+      visibility: 'visible',
+      favorite: false,
+      launch: 'same'
+    },
+    {
       id: 'living-world',
       name: 'Elsewhere',
       tagline: 'A living, evolving natural world to observe, explore, and unwind',
       description:
         'An immersive, evolving wildlife and nature simulation. In development and merging; final name pending.',
-      url: 'https://jessica-langis.github.io/worldwatch/',
+      url: 'https://jessica-langis.github.io/Everloom/',
       image: 'assets/art/elsewhere.webp',
       icon: { glyph: 'mountains' },
       motif: 'world',
